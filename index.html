@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caxis | Reformas y Pintura en Majadahonda y Zona Noroeste</title>
+    <meta name="description" content="Caxis Reformas y Pintura: especialistas en pintura interior y exterior, alisado de paredes, gotelé, papel pintado, pladur y mantenimiento en Majadahonda, Las Rozas, Pozuelo y Zona Noroeste.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            950: '#081226',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            accent: '#0091ea',      // Azul corporativo Caxis
+                            accentHover: '#0277bd', // Azul oscuro al pasar el ratón
+                            accentLight: '#e0f2fe', // Azul muy suave para fondos de iconos
+                            light: '#f8fafc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Hoja de estilos propia -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="bg-brand-light text-slate-800 antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Barra Superior de Contacto Rápido -->
+    <div class="bg-brand-950 text-slate-300 text-xs py-2.5 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-accent"></i>
+                    Majadahonda, Las Rozas, Pozuelo, Boadilla y Zona Noroeste
+                </span>
+                <span class="hidden md:flex items-center gap-1.5 text-slate-400">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-accent"></i>
+                    L-V: 8:00 - 19:30 | Sáb: 9:00 - 14:30
+                </span>
+            </div>
+            <div class="flex items-center gap-5 font-medium">
+                <a href="tel:+34600000000" class="hover:text-white transition flex items-center gap-1.5">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-accent"></i>
+                    600 000 000
+                </a>
+                <a href="mailto:info@caxisreformas.es" class="hover:text-white transition hidden sm:flex items-center gap-1.5">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-accent"></i>
+                    info@caxisreformas.es
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación Principal -->
+    <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24 sm:h-28">
+                <!-- Logotipo Oficial Caxis -->
+                <a href="#" class="flex items-center py-1">
+                    <img src="logo.jpg" alt="Caxis Reformas y Pintura" class="h-20 sm:h-24 w-auto object-contain">
+                </a>
+
+                <!-- Menú Escritorio -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-700">
+                    <a href="#nosotros" class="hover:text-brand-accent transition">Quiénes somos</a>
+                    <a href="#servicios" class="hover:text-brand-accent transition">Servicios</a>
+                    <a href="#trabajos" class="hover:text-brand-accent transition">Trabajos realizados</a>
+                    <a href="#resenas" class="hover:text-brand-accent transition">Reseñas</a>
+                    <a href="#contacto" class="bg-brand-accent hover:bg-brand-accentHover text-white px-5 py-2.5 rounded-lg font-semibold transition duration-200 shadow-sm">
+                        Pedir Presupuesto
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Abrir menú">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#nosotros" class="block py-2.5 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Quiénes somos</a>
+            <a href="#servicios" class="block py-2.5 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Servicios</a>
+            <a href="#trabajos" class="block py-2.5 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Trabajos realizados</a>
+            <a href="#resenas" class="block py-2.5 px-3 rounded-lg text-slate-700 font-medium hover:bg-slate-50">Reseñas</a>
+            <div class="pt-2">
+                <a href="#contacto" class="block w-full text-center bg-brand-accent text-white py-3 rounded-lg font-semibold">
+                    Solicitar Presupuesto Gratis
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección Hero (Portada) -->
+    <section class="relative bg-brand-900 text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Interior recién pintado con acabado liso profesional" 
+                 class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-900/90 to-brand-900/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-accent/20 border border-brand-accent/40 text-sky-300 text-xs font-semibold uppercase tracking-wider mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                    Especialistas en Majadahonda y Zona Noroeste
+                </div>
+                
+                <h1 class="font-heading text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] mb-6">
+                    Reformas y pintura de alta precisión para tu hogar o local.
+                </h1>
+                
+                <p class="text-lg text-slate-300 leading-relaxed mb-8">
+                    Transformamos viviendas y espacios comerciales en <strong class="text-white font-semibold">Majadahonda, Las Rozas, Pozuelo y Boadilla</strong>. Limpieza absoluta, cumplimiento estricto de plazos y presupuesto cerrado sin sorpresas.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contacto" class="inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accentHover text-white font-semibold px-7 py-4 rounded-xl transition shadow-lg shadow-sky-900/40 text-base">
+                        Presupuesto sin compromiso
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="tel:+34600000000" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold px-7 py-4 rounded-xl transition text-base">
+                        <i data-lucide="phone-call" class="w-5 h-5 text-brand-accent"></i>
+                        Llamar ahora
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-6 pt-10 mt-10 border-t border-slate-800">
+                    <div>
+                        <p class="font-heading text-2xl sm:text-3xl font-bold text-white">24-48h</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Visita y valoración rápida</p>
+                    </div>
+                    <div>
+                        <p class="font-heading text-2xl sm:text-3xl font-bold text-white">100%</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Protección de mobiliario</p>
+                    </div>
+                    <div>
+                        <p class="font-heading text-2xl sm:text-3xl font-bold text-white">Garantía</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">En todos los acabados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Quiénes Somos -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 relative">
+                    <div class="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Pintor aplicando acabado liso en vivienda" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="hidden sm:block absolute -bottom-6 -right-6 bg-brand-900 text-white p-6 rounded-2xl shadow-xl max-w-xs border border-slate-800">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="p-2 bg-brand-accent/20 rounded-lg text-brand-accent">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <span class="font-heading font-bold text-lg">Trato Directo</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Sin intermediarios ni subcontratas. Tratamos directamente contigo desde la primera medición hasta la entrega final limpia.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <span class="text-brand-accent font-bold text-sm uppercase tracking-wider">Conócenos</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-brand-900 mt-2 mb-5">
+                        En Caxis cuidamos cada detalle como si fuera nuestra propia casa
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        En <strong>Caxis Reformas y Pintura</strong> somos especialistas en pintura decorativa, alisado de paredes y acondicionamiento integral en <strong>Majadahonda y toda la Zona Noroeste de Madrid</strong>. Trabajamos tanto para particulares que desean renovar su vivienda como para estudios de interiorismo y locales comerciales.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed mb-8">
+                        Sabemos que hacer obra o pintar en casa genera preocupación por el polvo y los tiempos. Por eso utilizamos maquinaria de lijado con aspiración profesional, plásticos y fieltros de alta resistencia para proteger suelos y muebles, y pinturas lavables de primeras marcas.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 bg-brand-accentLight text-brand-accent p-1.5 rounded-lg">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brand-900 text-sm">Lijado sin polvo</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Equipos con aspiración integrada para mayor limpieza.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 bg-brand-accentLight text-brand-accent p-1.5 rounded-lg">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brand-900 text-sm">Materiales certificados</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Pinturas ecológicas sin olor y alta lavabilidad.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 bg-brand-accentLight text-brand-accent p-1.5 rounded-lg">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brand-900 text-sm">Asesoramiento de color</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Pruebas reales en pared para elegir el tono exacto.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 bg-brand-accentLight text-brand-accent p-1.5 rounded-lg">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-brand-900 text-sm">Puntualidad garantizada</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Fechas de inicio y entrega acordadas por escrito.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios" class="py-20 bg-slate-50 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-accent font-bold text-sm uppercase tracking-wider">Nuestros Servicios</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-brand-900 mt-2 mb-4">
+                    Soluciones integrales de reformas y pintura
+                </h2>
+                <p class="text-slate-600">
+                    Cubrimos desde el lavado de cara completo de un piso en alquiler hasta proyectos de alisado integral, lacado y revestimientos decorativos.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Servicio 1 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-md hover:border-brand-accent/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-accentLight text-brand-accent flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i data-lucide="paint-roller" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-brand-900 mb-2.5">Pintura Interior y Exterior</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Aplicación de pintura plástica mate, satinada, esmaltes y revestimientos de fachadas o patios. Acabados uniformes en viviendas, oficinas y locales comerciales.
+                    </p>
+                    <a href="#contacto" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:text-brand-accentHover">
+                        Consultar tarifa <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Servicio 2 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-md hover:border-brand-accent/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-accentLight text-brand-accent flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-brand-900 mb-2.5">Alisado de Paredes y Gotelé</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Eliminación de gotelé, tendido de plastes de renovación y colocación de <strong>velo de fibra de vidrio</strong> para evitar fisuras y lograr paredes lisas como un espejo.
+                    </p>
+                    <a href="#contacto" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:text-brand-accentHover">
+                        Pedir medición <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Servicio 3 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-md hover:border-brand-accent/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-accentLight text-brand-accent flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i data-lucide="wallpaper" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-brand-900 mb-2.5">Empapelado y Vinilos</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Instalación milimétrica de papel pintado vinílico, tejido no tejido (TNT), murales decorativos a medida y revestimientos textiles en salones y dormitorios.
+                    </p>
+                    <a href="#contacto" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:text-brand-accentHover">
+                        Solicitar presupuesto <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Servicio 4 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-md hover:border-brand-accent/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-accentLight text-brand-accent flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i data-lucide="door-open" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-brand-900 mb-2.5">Lacado de Puertas y Muebles</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Renovación de puertas de paso, frentes de armario, rodapiés y mobiliario de cocina mediante lacado profesional en blanco o colores a carta con tacto sedoso.
+                    </p>
+                    <a href="#contacto" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:text-brand-accentHover">
+                        Consultar opciones <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Servicio 5 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-md hover:border-brand-accent/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-accentLight text-brand-accent flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i data-lucide="panel-top" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-brand-900 mb-2.5">Pladur y Revestimientos</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Tabiquería seca, falsos techos, foseados para iluminación indirecta LED, reparación de humedades y revestimientos decorativos en palillería de madera o PVC.
+                    </p>
+                    <a href="#contacto" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:text-brand-accentHover">
+                        Pedir información <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Servicio 6 -->
+                <div class="bg-white rounded-2xl p-7 shadow-sm border border-slate-200/80 hover:shadow-md hover:border-brand-accent/40 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-brand-accentLight text-brand-accent flex items-center justify-center mb-5 group-hover:bg-brand-accent group-hover:text-white transition">
+                        <i data-lucide="wrench" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-brand-900 mb-2.5">Reformas y Mantenimiento</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Remates finales para que no tengas que llamar a varios gremios: instalación de luminarias, cambio de mecanismos eléctricos, estores, cortinas y montaje.
+                    </p>
+                    <a href="#contacto" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent hover:text-brand-accentHover">
+                        Contactar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Trabajos Realizados (Comparador Antes / Después) -->
+    <section id="trabajos" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+                <div>
+                    <span class="text-brand-accent font-bold text-sm uppercase tracking-wider">Resultados Reales</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-brand-900 mt-2">
+                        Antes y Después de nuestros proyectos
+                    </h2>
+                </div>
+                <p class="text-slate-500 text-sm flex items-center gap-2">
+                    <i data-lucide="move-horizontal" class="w-5 h-5 text-brand-accent"></i>
+                    Desliza el control central en cada foto para comparar el cambio
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Proyecto 1 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="ba-slider h-72 w-full" data-slider>
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" 
+                             alt="Salón tras alisado y pintura blanca" 
+                             class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-brand-900/80 backdrop-blur-sm text-white text-[11px] font-bold uppercase px-2.5 py-1 rounded z-10">Después</span>
+                        
+                        <div class="ba-after">
+                            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Pared antes de reformar" 
+                                 class="h-full object-cover filter sepia-[.25] brightness-90">
+                            <span class="absolute top-3 left-3 bg-slate-800/80 backdrop-blur-sm text-white text-[11px] font-bold uppercase px-2.5 py-1 rounded z-10">Antes</span>
+                        </div>
+
+                        <div class="ba-handle">
+                            <div class="ba-handle-circle">
+                                <svg class="w-5 h-5 text-white pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                            <span class="font-semibold text-brand-accent">Majadahonda (Monte del Pilar)</span>
+                            <span>Alisado + Velo</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-brand-900">Eliminación de gotelé en vivienda</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Alisado completo de 120 m², colocación de velo de fibra y pintura plástica mate lavable.</p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="ba-slider h-72 w-full" data-slider>
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" 
+                             alt="Dormitorio con papel pintado y pintura" 
+                             class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-brand-900/80 backdrop-blur-sm text-white text-[11px] font-bold uppercase px-2.5 py-1 rounded z-10">Después</span>
+                        
+                        <div class="ba-after">
+                            <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Habitación antigua antes de pintar" 
+                                 class="h-full object-cover filter grayscale-[30%] brightness-90">
+                            <span class="absolute top-3 left-3 bg-slate-800/80 backdrop-blur-sm text-white text-[11px] font-bold uppercase px-2.5 py-1 rounded z-10">Antes</span>
+                        </div>
+
+                        <div class="ba-handle">
+                            <div class="ba-handle-circle">
+                                <svg class="w-5 h-5 text-white pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                            <span class="font-semibold text-brand-accent">Las Rozas de Madrid</span>
+                            <span>Decoración + Lacado</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-brand-900">Renovación suite y puertas lacadas</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Lacado en blanco satinado de puertas de roble y empapelado texturizado en cabecero.</p>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                    <div class="ba-slider h-72 w-full" data-slider>
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" 
+                             alt="Local comercial reformado y pintado" 
+                             class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-brand-900/80 backdrop-blur-sm text-white text-[11px] font-bold uppercase px-2.5 py-1 rounded z-10">Después</span>
+                        
+                        <div class="ba-after">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Local en obra antes de pintura" 
+                                 class="h-full object-cover filter brightness-75">
+                            <span class="absolute top-3 left-3 bg-slate-800/80 backdrop-blur-sm text-white text-[11px] font-bold uppercase px-2.5 py-1 rounded z-10">Antes</span>
+                        </div>
+
+                        <div class="ba-handle">
+                            <div class="ba-handle-circle">
+                                <svg class="w-5 h-5 text-white pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                            <span class="font-semibold text-brand-accent">Pozuelo de Alarcón</span>
+                            <span>Local Comercial</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-brand-900">Acondicionamiento de estudio</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Saneamiento de paramentos, pintura de alta resistencia e instalación de luminarias LED.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="#contacto" class="inline-flex items-center gap-2 bg-brand-900 hover:bg-brand-accent text-white font-semibold px-8 py-3.5 rounded-xl transition">
+                    ¿Quieres un resultado así en tu espacio? Hablemos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Reseñas -->
+    <section id="resenas" class="py-20 bg-brand-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-brand-accent font-bold text-sm uppercase tracking-wider">Opiniones Verificadas</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold mt-2 mb-3">
+                    Lo que dicen nuestros clientes en la Zona Noroeste
+                </h2>
+                <div class="flex items-center justify-center gap-2 text-sky-400">
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    <span class="text-white font-semibold ml-1">4.9 / 5 en Google</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Reseña 1 -->
+                <div class="bg-brand-800/70 border border-slate-700/80 p-7 rounded-2xl">
+                    <div class="flex text-sky-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        "Contratamos a Caxis para quitar el gotelé de todo nuestro piso en Majadahonda y estamos encantados. Cumplieron el plazo al día y dejaron todo impecable, sin apenas polvo."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-accent/20 text-brand-accent font-bold flex items-center justify-center">
+                            MC
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-white">Marta Castellanos</p>
+                            <p class="text-xs text-slate-400">Majadahonda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reseña 2 -->
+                <div class="bg-brand-800/70 border border-slate-700/80 p-7 rounded-2xl">
+                    <div class="flex text-sky-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        "Muy profesionales. Nos pintaron el chalet en Las Rozas, lacaron las puertas en blanco y nos colocaron varias lámparas y estores. Un alivio tratar con alguien tan resolutivo."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-accent/20 text-brand-accent font-bold flex items-center justify-center">
+                            JR
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-white">Javier Ruiz</p>
+                            <p class="text-xs text-slate-400">Las Rozas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reseña 3 -->
+                <div class="bg-brand-800/70 border border-slate-700/80 p-7 rounded-2xl">
+                    <div class="flex text-sky-400 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        "Pusieron papel pintado en el salón y el dormitorio principal en Boadilla. El casado del dibujo es perfecto, no se nota ni una junta. Totalmente recomendables."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-accent/20 text-brand-accent font-bold flex items-center justify-center">
+                            ES
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm text-white">Elena Sanz</p>
+                            <p class="text-xs text-slate-400">Boadilla del Monte</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto y Zona de Cobertura -->
+    <section id="contacto" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-brand-accent font-bold text-sm uppercase tracking-wider">Contacto</span>
+                        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-brand-900 mt-2 mb-4">
+                            Pide tu presupuesto sin compromiso
+                        </h2>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Cuéntanos qué necesitas hacer o envíanos unas fotos por WhatsApp. Nos desplazamos gratuitamente por Majadahonda y toda la Zona Noroeste para valorar tu proyecto.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <a href="tel:+34600000000" class="flex items-center gap-4 p-4 bg-white rounded-xl border border-slate-200 hover:border-brand-accent transition">
+                            <div class="w-11 h-11 rounded-lg bg-brand-accentLight text-brand-accent flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Teléfono y WhatsApp</p>
+                                <p class="font-heading font-bold text-brand-900 text-lg">600 000 000</p>
+                            </div>
+                        </a>
+
+                        <a href="mailto:info@caxisreformas.es" class="flex items-center gap-4 p-4 bg-white rounded-xl border border-slate-200 hover:border-brand-accent transition">
+                            <div class="w-11 h-11 rounded-lg bg-brand-accentLight text-brand-accent flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Correo electrónico</p>
+                                <p class="font-heading font-bold text-brand-900">info@caxisreformas.es</p>
+                            </div>
+                        </a>
+
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-slate-200">
+                            <div class="w-11 h-11 rounded-lg bg-brand-accentLight text-brand-accent flex items-center justify-center shrink-0">
+                                <i data-lucide="map" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Área de servicio principal</p>
+                                <p class="font-semibold text-brand-900 text-sm mt-0.5">
+                                    Majadahonda, Las Rozas, Pozuelo de Alarcón, Boadilla del Monte, Villanueva del Pardillo, Torrelodones, Galapagar y Collado Villalba.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-56 bg-slate-200">
+                        <iframe 
+                            title="Mapa de cobertura Caxis en Majadahonda y Zona Noroeste"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=-3.9350%2C40.4350%2C-3.8150%2C40.5050&amp;layer=mapnik&amp;marker=40.4728%2C-3.8722" 
+                            class="w-full h-full border-0"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Formulario de Presupuesto -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-slate-200">
+                        <h3 class="font-heading text-2xl font-bold text-brand-900 mb-2">Envíanos tu consulta</h3>
+                        <p class="text-sm text-slate-500 mb-6">Te responderemos en menos de 24 horas laborables.</p>
+
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nombre" class="block text-sm font-medium text-slate-700 mb-1.5">Nombre y apellidos *</label>
+                                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Carlos García"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm">
+                                </div>
+                                <div>
+                                    <label for="telefono" class="block text-sm font-medium text-slate-700 mb-1.5">Teléfono de contacto *</label>
+                                    <input type="tel" id="telefono" name="telefono" required placeholder="Ej. 612 345 678"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Correo electrónico *</label>
+                                    <input type="email" id="email" name="email" required placeholder="tu@email.com"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm">
+                                </div>
+                                <div>
+                                    <label for="localidad" class="block text-sm font-medium text-slate-700 mb-1.5">Municipio / Zona *</label>
+                                    <select id="localidad" name="localidad" required
+                                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm bg-white">
+                                        <option value="Majadahonda">Majadahonda</option>
+                                        <option value="Las Rozas">Las Rozas de Madrid</option>
+                                        <option value="Pozuelo">Pozuelo de Alarcón</option>
+                                        <option value="Boadilla">Boadilla del Monte</option>
+                                        <option value="Villanueva">Villanueva del Pardillo / Cañada</option>
+                                        <option value="Torrelodones-Villalba">Torrelodones / Collado Villalba</option>
+                                        <option value="Otro Madrid">Otra zona de Madrid</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="servicio" class="block text-sm font-medium text-slate-700 mb-1.5">Servicio principal</label>
+                                <select id="servicio" name="servicio"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm bg-white">
+                                    <option value="Pintura general">Pintura interior / exterior de vivienda o local</option>
+                                    <option value="Alisado y gotele">Quitar gotelé y alisado de paredes</option>
+                                    <option value="Papel pintado">Colocación de papel pintado o vinilos</option>
+                                    <option value="Lacado">Lacado de puertas o muebles</option>
+                                    <option value="Pladur y mantenimiento">Pladur, revestimientos o mantenimiento</option>
+                                    <option value="Varios">Varios servicios combinados</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="mensaje" class="block text-sm font-medium text-slate-700 mb-1.5">Detalles del trabajo (m² aproximados, estado actual...) *</label>
+                                <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos brevemente qué necesitas pintar o reformar..."
+                                          class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-accent focus:border-brand-accent outline-none transition text-sm"></textarea>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" id="privacidad" required class="mt-1 w-4 h-4 text-brand-accent border-slate-300 rounded focus:ring-brand-accent">
+                                <label for="privacidad" class="text-xs text-slate-600 leading-relaxed">
+                                    He leído y acepto la <button type="button" onclick="openModal('modal-privacidad')" class="underline text-brand-900 font-medium">Política de Privacidad</button>. Consiento el tratamiento de mis datos por parte de Caxis Reformas y Pintura con la única finalidad de gestionar mi solicitud de presupuesto. *
+                                </label>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-bold py-4 rounded-xl transition shadow-md flex items-center justify-center gap-2 text-base">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                Enviar solicitud de presupuesto
+                            </button>
+
+                            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                                <span><strong>¡Mensaje recibido!</strong> Gracias por contactar con Caxis. Nos pondremos en contacto contigo muy pronto.</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página (Footer) -->
+    <footer class="bg-brand-950 text-slate-400 pt-14 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-800/80">
+                <div>
+                    <div class="bg-white inline-block p-3 rounded-xl mb-4">
+                        <img src="logo.jpg" alt="Caxis Reformas y Pintura" class="h-16 sm:h-20 w-auto object-contain">
+                    </div>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        Servicios profesionales de pintura, alisado de paredes, empapelado, lacados y reformas en Majadahonda y toda la Zona Noroeste de Madrid.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#nosotros" class="hover:text-white transition">Quiénes somos</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Servicios de pintura y reformas</a></li>
+                        <li><a href="#trabajos" class="hover:text-white transition">Trabajos realizados (Antes/Después)</a></li>
+                        <li><a href="#resenas" class="hover:text-white transition">Opiniones de clientes</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition">Pedir presupuesto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Textos Legales</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="openModal('modal-aviso')" class="hover:text-white transition">Aviso Legal</button></li>
+                        <li><button onclick="openModal('modal-privacidad')" class="hover:text-white transition">Política de Privacidad</button></li>
+                        <li><button onclick="openModal('modal-cookies')" class="hover:text-white transition">Política de Cookies</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year"></span> Caxis Reformas y Pintura. Todos los derechos reservados.</p>
+                <p>Majadahonda · Las Rozas · Pozuelo · Boadilla · Zona Noroeste de Madrid</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/34600000000?text=Hola%20Caxis,%20me%20gustar%C3%ADa%20pedir%20presupuesto%20para%20un%20trabajo%20de%20pintura%20o%20reforma." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp"
+       class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#20bd5a] text-white p-4 rounded-full shadow-xl flex items-center gap-2.5 transition transform hover:scale-105 group">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span class="hidden sm:inline font-semibold text-sm pr-1">Presupuesto WhatsApp</span>
+    </a>
+
+    <!-- Modales Legales (RGPD España) -->
+    <div id="modal-aviso" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center pb-3 border-b">
+                <h3 class="font-heading font-bold text-lg text-brand-900">Aviso Legal</h3>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="py-4 text-xs text-slate-600 space-y-2 max-h-80 overflow-y-auto leading-relaxed">
+                <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSICE), se informa que este sitio web pertenece a <strong>Caxis Reformas y Pintura</strong>, con ámbito de actuación en Majadahonda y la Comunidad de Madrid.</p>
+                <p><strong>Contacto:</strong> info@caxisreformas.es | Teléfono: 600 000 000.</p>
+                <p>El acceso y uso de este portal atribuye la condición de usuario, aceptando desde dicho acceso las condiciones generales de uso aquí reflejadas.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-privacidad" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center pb-3 border-b">
+                <h3 class="font-heading font-bold text-lg text-brand-900">Política de Privacidad (RGPD)</h3>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="py-4 text-xs text-slate-600 space-y-2 max-h-80 overflow-y-auto leading-relaxed">
+                <p><strong>Responsable del tratamiento:</strong> Caxis Reformas y Pintura.</p>
+                <p><strong>Finalidad:</strong> Atender las solicitudes de información y elaboración de presupuestos solicitados a través del formulario de contacto.</p>
+                <p><strong>Legitimación:</strong> Consentimiento expreso del interesado al marcar la casilla de aceptación.</p>
+                <p><strong>Destinatarios:</strong> No se cederán datos a terceros, salvo obligación legal.</p>
+                <p><strong>Derechos:</strong> Puede acceder, rectificar y suprimir sus datos enviando un correo electrónico a info@caxisreformas.es.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-cookies" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center pb-3 border-b">
+                <h3 class="font-heading font-bold text-lg text-brand-900">Política de Cookies</h3>
+                <button onclick="closeModals()" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="py-4 text-xs text-slate-600 space-y-2 max-h-80 overflow-y-auto leading-relaxed">
+                <p>Este sitio web utiliza únicamente cookies técnicas necesarias para su correcto funcionamiento y visualización de mapas embebidos (OpenStreetMap). No utilizamos cookies publicitarias ni rastreadores invasivos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Archivo JavaScript propio -->
+    <script src="script.js"></script>
+</body>
+</html>

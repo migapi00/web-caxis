@@ -1,0 +1,57 @@
+/* Estilos personalizados para el comparador Antes/Después */
+.ba-slider {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+.ba-after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%;
+    overflow: hidden;
+}
+
+.ba-after img {
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background-color: #ffffff;
+    transform: translateX(-50%);
+    cursor: ew-resize;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    z-index: 20;
+}
+
+.ba-handle-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    background-color: #0091ea;
+    border: 3px solid #ffffff;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.15s ease;
+}
+
+.ba-slider:hover .ba-handle-circle {
+    transform: translate(-50%, -50%) scale(1.08);
+}
